@@ -1,0 +1,6 @@
+<YOUR_GOOGLE_CLIENT_ID>
+<YOUR_GOOGLE_CLIENT_SECRET>
+cd frontend
+npm run dev
+cd backend
+uvicorn main:app --reload --port 8000

@@ -1,0 +1,106 @@
+============================================
+  SubScan — Gmail Subscription Detector
+  Setup & Run Instructions
+============================================
+
+PREREQUISITES
+-------------
+- Python 3.10+ installed
+- Node.js 18+ and npm installed
+- Google Cloud Console project with:
+  - Gmail API enabled
+  - OAuth 2.0 Client ID (Web Application type)
+  - Authorized JavaScript origin: http://localhost:5173
+  - Authorized redirect URI:     http://localhost:5173
+
+============================================
+STEP 1: Configure Credentials
+============================================
+
+1a. Backend credentials:
+    Open: backend/.env
+    Set:
+      GOOGLE_CLIENT_ID=<your-google-client-id>
+      GOOGLE_CLIENT_SECRET=<your-google-client-secret>
+
+1b. Frontend credentials:
+    Open: frontend/.env
+    Set:
+      VITE_GOOGLE_CLIENT_ID=<your-google-client-id>
+
+============================================
+STEP 2: Install Backend Dependencies
+============================================
+
+    cd backend
+    pip install -r requirements.txt
+
+============================================
+STEP 3: Start Backend Server
+============================================
+
+    cd backend
+    uvicorn main:app --reload --port 8000
+
+    Backend runs at: http://localhost:8000
+    Health check:    http://localhost:8000/api/health
+    API docs:        http://localhost:8000/docs
+
+============================================
+STEP 4: Start Frontend Server
+============================================
+
+    (Open a NEW terminal)
+
+    cd frontend
+    npm run dev
+
+    Frontend runs at: http://localhost:5173
+
+============================================
+STEP 5: Use the Application
+============================================
+
+1. Open http://localhost:5173
+2. Click "Sign in with Google"
+3. Approve Gmail read-only access
+4. Dashboard loads with subscriptions auto-detected
+
+============================================
+STEP 6: AI Features
+============================================
+
+1. Go to the "Settings" tab
+2. Enter an API key for one of:
+   - ChatGPT (OpenAI)
+   - Gemini (Google)
+   - Grok (xAI)
+3. Click "Test Connection" to verify
+4. Go to "AI Insights" tab
+5. Click "Analyze Subscriptions"
+6. View AI-generated insights
+
+The "Statistics" tab shows local metrics
+(no AI key needed).
+
+============================================
+HOW DETECTION WORKS
+============================================
+
+  Signal                        | Score
+  ------------------------------|------
+  List-Unsubscribe header       | +5
+  "unsubscribe" keyword         | +3
+  "newsletter" keyword          | +2
+  Gmail Promotions label        | +2
+
+  Emails with score >= 4 = subscription.
+
+============================================
+PRIVACY
+============================================
+
+- Only gmail.readonly scope (no write/send/delete)
+- No emails stored permanently
+- AI only receives summarized data, not full emails
+- Tokens are not persisted to disk
